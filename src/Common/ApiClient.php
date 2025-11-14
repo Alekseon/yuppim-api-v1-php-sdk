@@ -11,6 +11,9 @@ namespace YuppimApi\Common;
  */
 class ApiClient
 {
+    const HTTP_OK = 200;
+    const HTTP_NOT_FOUND = 404;
+    const HTTP_UNAUTHORIZED = 302;
     /**
      * @var
      */
@@ -70,13 +73,13 @@ class ApiClient
     protected function handleResponse($httpCode, $response)
     {
         switch ($httpCode) {
-            case 200:
+            case self::HTTP_OK:
                 $response = json_decode($response, true);
                 break;
-            case 404:
+            case self::HTTP_NOT_FOUND:
                 $response = ['error' => 'Resource not found'];
                 break;
-            case 302:
+            case self::HTTP_UNAUTHORIZED:
                 $response = ['error' => 'You are not authorized to access this API'];
                 break;
             default:

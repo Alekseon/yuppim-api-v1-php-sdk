@@ -19,7 +19,7 @@ class Yuppim
      */
     protected $apiToken;
     /**
-     * @var 
+     * @var
      */
     protected $apiClient;
 
@@ -80,5 +80,21 @@ class Yuppim
     public function products()
     {
         return new \YuppimApi\Api\ProductList($this->getApiClient());
+    }
+
+    /**
+     * @return Api\SupplierList
+     */
+    public function suppliers()
+    {
+        return new \YuppimApi\Api\SupplierList($this->getApiClient());
+    }
+
+    /**
+     * @return Api\ManufacturerList
+     */
+    public function manufacturers()
+    {
+        return new \YuppimApi\Api\ManufacturerList($this->getApiClient());
     }
 }

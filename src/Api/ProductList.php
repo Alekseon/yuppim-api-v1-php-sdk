@@ -66,7 +66,7 @@ class ProductList extends AbstractApi
     }
 
     /**
-     * @param $productId
+     * @return mixed
      */
     public function get()
     {
