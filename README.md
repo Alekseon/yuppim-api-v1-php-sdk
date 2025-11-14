@@ -6,8 +6,6 @@ It is an official PHP SDK for Yuppim PHP API v1.
 
 In order to use this library you need to have at least PHP 7.0 version.
 
-There are two ways to use Yuppim PHP SDK:
-
 ##### Use [Composer](https://getcomposer.org/)
 
 
@@ -25,6 +23,9 @@ In the given example you will see how to initiate selected API and a actions whi
 
 - Get single product by ID
 - Get array of products
+- Get array of manufacturers
+- Get array of suppliers
+
 
 ```php
 // get single product
@@ -45,6 +46,14 @@ $products = $productsApi->get();
 $productsApi = (new \YuppimApi\Yuppim('your-token'))->products();
 $productsApi->addFilter($field, $operator, $value);
 $products = $productsApi->get();
+
+// get manufacturers list
+$manufacturersApi = (new \YuppimApi\Yuppim('your-token'))->manufacturers();
+$manufactreres = $manufacturersApi->get();
+
+// get suppliers list
+$suppliersApi = (new \YuppimApi\Yuppim('your-token'))->suppliers();
+$suppliers = $suppliersApi->get();
 ```
 
 ### Product filters
